@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
@@ -8,7 +8,12 @@ import am5themes_Animated from "@amcharts/amcharts5/themes/Animated";
 import { curveMonotoneX } from "d3-shape";
 import { calculateWealth, getCountryInfo, normalizeCurrency, COUNTRY_CODES, CURRENCIES, toCurrency } from "@/lib/wealth";
 import { blockTranslations, guideCopy, type BlockCopy, type CountryCode } from "@/lib/block-copy";
-import { sectionCopy, type SectionCopy } from "@/lib/section-copy";
+import {
+  sectionCopy,
+  type SectionCopy,
+  pensionForm,
+  type PensionFormKey,
+} from "@/lib/section-copy";
 import {
   afterTaxAmount,
   buildRetirementFundingOverview,
@@ -405,6 +410,8 @@ export function DashboardClient() {
   // Section copy (AI, PF, PUR, RI, FR) in the live language — follows the same
   // language dropdown as the wealth-block copy.
   const sec = (key: string) => getSectionCopy(key, selectedLanguage);
+  // Pension-form labels / hints / footnotes resolved for the live language.
+  const pf = (key: PensionFormKey) => pensionForm(selectedLanguage, key);
 
   // Start with the two blocks every user can answer from memory, and which drive every
   // chart on the page. Then the balance sheet in liquidity order. Rarely-used blocks sit
@@ -1870,7 +1877,7 @@ Begin your response with Section 1.
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Birth year</span>
+                  <span className="mb-2 block font-medium">{pf("pfBirthYear")}</span>
                   <input
                     className="w-28 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1881,7 +1888,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Retirement age</span>
+                  <span className="mb-2 block font-medium">{pf("pfRetirementAge")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1892,7 +1899,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Average yield % pension funds</span>
+                  <span className="mb-2 block font-medium">{pf("pfPensionYield")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1903,7 +1910,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Average after tax yield % for investments in block C</span>
+                  <span className="mb-2 block font-medium">{pf("pfIlliquidYield")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1914,7 +1921,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Expected % inflation rate</span>
+                  <span className="mb-2 block font-medium">{pf("pfInflationRate")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1925,7 +1932,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Expected tax% rate pension funds</span>
+                  <span className="mb-2 block font-medium">{pf("pfPensionTaxRate")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1936,7 +1943,7 @@ Begin your response with Section 1.
                   />
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Expected monthly spend / outgoings after retirement - today&apos;s value</span>
+                  <span className="mb-2 block font-medium">{pf("pfMonthlySpend")}</span>
                   <input
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="number"
@@ -1944,7 +1951,7 @@ Begin your response with Section 1.
                     onChange={(event) => setRetirementMonthlySpend(Number(event.target.value || 0))}
                   />
                   <span className="mt-2 block text-xs leading-5 text-slate-500">
-                    Drives the Yearly spending line in the retirement income graph. Defaults to your current monthly outgoings until you set it.
+                    {pf("pfMonthlySpendHint")}
                   </span>
                 </label>
               </div>
@@ -1958,7 +1965,7 @@ Begin your response with Section 1.
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">Additional pension contribution : Yearly additional pension contribution until retirement</span>
+                  <span className="mb-2 block font-medium">{pf("purYearlyContribution")}</span>
                   <input
                     className="w-28 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="number"
@@ -1966,11 +1973,11 @@ Begin your response with Section 1.
                     onChange={(event) => setYearlyPensionSavings(Number(event.target.value || 0))}
                   />
                   <span className="mt-2 block text-xs leading-5 text-slate-500">
-                    How much do you expect to pay into pension contribution from today until retirement
+                    {pf("purYearlyContributionHint")}
                   </span>
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">The Additional pension contribution, at what age will you start payout of this ?</span>
+                  <span className="mb-2 block font-medium">{pf("purStartAge")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -1983,11 +1990,11 @@ Begin your response with Section 1.
                     }}
                   />
                   <span className="mt-2 block text-xs leading-5 text-slate-500">
-                    Your yearly savings are paid out as the Additional pension contribution from this age. Defaults to the year after retirement.
+                    {pf("purStartAgeHint")}
                   </span>
                 </label>
                 <label className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700">
-                  <span className="mb-2 block font-medium">The Additional pension contribution, how many years will they be paid out over?</span>
+                  <span className="mb-2 block font-medium">{pf("purPayoutYears")}</span>
                   <input
                     className="w-20 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none"
                     type="text"
@@ -2000,7 +2007,7 @@ Begin your response with Section 1.
                     }}
                   />
                   <span className="mt-2 block text-xs leading-5 text-slate-500">
-                    Over how many years do you want the additional pension contribution to be paid out. Defaults to 10 years.
+                    {pf("purPayoutYearsHint")}
                   </span>
                 </label>
               </div>
@@ -2045,20 +2052,30 @@ Begin your response with Section 1.
                     <div ref={incomeLegendRef} className="mt-3 flex flex-wrap gap-x-4 gap-y-2" />
                     {fundingOverview.unspentInvestmentFunds > 0 && (
                       <p className="mt-4 text-sm text-slate-600">
-                        Unspent investment funds:{" "}
-                        <span className="font-medium tabular-nums text-slate-900">
-                          {fundingOverview.unspentInvestmentFunds.toLocaleString("en-US")}
-                        </span>{" "}
-                        left from age 86.
+                        {pf("riUnspentFundsFootnote").split("{0}").map((part, i) => (
+                          <Fragment key={i}>
+                            {part}
+                            {i === 0 && (
+                              <span className="font-medium tabular-nums text-slate-900">
+                                {fundingOverview.unspentInvestmentFunds.toLocaleString("en-US")}
+                              </span>
+                            )}
+                          </Fragment>
+                        ))}
                       </p>
                     )}
                     {unspentInvestmentFundsNpv > 0 && (
                       <p className="mt-1 text-sm text-slate-600">
-                        Net present day value of unspent investment fund:{" "}
-                        <span className="font-medium tabular-nums text-slate-900">
-                          {unspentInvestmentFundsNpv.toLocaleString("en-US")}
-                        </span>
-                        .
+                        {pf("riUnspentFundsNpvFootnote").split("{0}").map((part, i) => (
+                          <Fragment key={i}>
+                            {part}
+                            {i === 0 && (
+                              <span className="font-medium tabular-nums text-slate-900">
+                                {unspentInvestmentFundsNpv.toLocaleString("en-US")}
+                              </span>
+                            )}
+                          </Fragment>
+                        ))}
                       </p>
                     )}
                   </>
@@ -2266,15 +2283,30 @@ Begin your response with Section 1.
                 )}
                 {fundingOverview.unspentInvestmentFunds > 0 && (
                   <p className="mt-2 text-sm leading-6 text-slate-600">
-                    Unspent investment funds:{" "}
-                    <span className="font-medium tabular-nums text-slate-900">{fundingOverview.unspentInvestmentFunds.toLocaleString("en-US")}</span>{" "}
-                    left from age 86.
+                    {pf("riUnspentFundsFootnote").split("{0}").map((part, i) => (
+                      <Fragment key={i}>
+                        {part}
+                        {i === 0 && (
+                          <span className="font-medium tabular-nums text-slate-900">
+                            {fundingOverview.unspentInvestmentFunds.toLocaleString("en-US")}
+                          </span>
+                        )}
+                      </Fragment>
+                    ))}
                   </p>
                 )}
                 {unspentInvestmentFundsNpv > 0 && (
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Net present day value of unspent investment fund:{" "}
-                    <span className="font-medium tabular-nums text-slate-900">{unspentInvestmentFundsNpv.toLocaleString("en-US")}</span>.
+                    {pf("riUnspentFundsNpvFootnote").split("{0}").map((part, i) => (
+                      <Fragment key={i}>
+                        {part}
+                        {i === 0 && (
+                          <span className="font-medium tabular-nums text-slate-900">
+                            {unspentInvestmentFundsNpv.toLocaleString("en-US")}
+                          </span>
+                        )}
+                      </Fragment>
+                    ))}
                   </p>
                 )}
               </div>

@@ -364,3 +364,166 @@ export const sectionCopy: Record<CountryCode, Record<string, SectionCopy>> = {
     },
   },
 };
+
+export type PensionFormKey =
+  | "pfBirthYear"
+  | "pfRetirementAge"
+  | "pfPensionYield"
+  | "pfIlliquidYield"
+  | "pfInflationRate"
+  | "pfPensionTaxRate"
+  | "pfMonthlySpend"
+  | "pfMonthlySpendHint"
+  | "purYearlyContribution"
+  | "purYearlyContributionHint"
+  | "purStartAge"
+  | "purStartAgeHint"
+  | "purPayoutYears"
+  | "purPayoutYearsHint"
+  | "riUnspentFundsFootnote"
+  | "riUnspentFundsNpvFootnote";
+
+// Translations for the pension-planning form labels, hints and the RI chart
+// footnotes that are still hardcoded in English inside dashboard-client.tsx.
+// Keys mirror the English source strings so the same lookup works for every
+// language; US/UK keep the original English. Falls back to UK then US.
+export const pensionFormCopy: Record<CountryCode, Record<PensionFormKey, string>> = {
+  US: {
+    pfBirthYear: "Birth year",
+    pfRetirementAge: "Retirement age",
+    pfPensionYield: "Average yield % pension funds",
+    pfIlliquidYield: "Average after tax yield % for investments in block C",
+    pfInflationRate: "Expected % inflation rate",
+    pfPensionTaxRate: "Expected tax% rate pension funds",
+    pfMonthlySpend: "Expected monthly spend / outgoings after retirement - today's value",
+    pfMonthlySpendHint:
+      "Drives the Yearly spending line in the retirement income graph. Defaults to your current monthly outgoings until you set it.",
+    purYearlyContribution:
+      "Additional pension contribution : Yearly additional pension contribution until retirement",
+    purYearlyContributionHint:
+      "How much do you expect to pay into pension contribution from today until retirement",
+    purStartAge: "The Additional pension contribution, at what age will you start payout of this ?",
+    purStartAgeHint:
+      "Your yearly savings are paid out as the Additional pension contribution from this age. Defaults to the year after retirement.",
+    purPayoutYears:
+      "The Additional pension contribution, how many years will they be paid out over?",
+    purPayoutYearsHint:
+      "Over how many years do you want the additional pension contribution to be paid out. Defaults to 10 years.",
+    riUnspentFundsFootnote: "Unspent investment funds: {0} left from age 86.",
+    riUnspentFundsNpvFootnote: "Net present day value of unspent investment fund: {0}.",
+  },
+  UK: {
+    pfBirthYear: "Birth year",
+    pfRetirementAge: "Retirement age",
+    pfPensionYield: "Average yield % pension funds",
+    pfIlliquidYield: "Average after tax yield % for investments in block C",
+    pfInflationRate: "Expected % inflation rate",
+    pfPensionTaxRate: "Expected tax% rate pension funds",
+    pfMonthlySpend: "Expected monthly spend / outgoings after retirement - today's value",
+    pfMonthlySpendHint:
+      "Drives the Yearly spending line in the retirement income graph. Defaults to your current monthly outgoings until you set it.",
+    purYearlyContribution:
+      "Additional pension contribution : Yearly additional pension contribution until retirement",
+    purYearlyContributionHint:
+      "How much do you expect to pay into pension contribution from today until retirement",
+    purStartAge: "The Additional pension contribution, at what age will you start payout of this ?",
+    purStartAgeHint:
+      "Your yearly savings are paid out as the Additional pension contribution from this age. Defaults to the year after retirement.",
+    purPayoutYears:
+      "The Additional pension contribution, how many years will they be paid out over?",
+    purPayoutYearsHint:
+      "Over how many years do you want the additional pension contribution to be paid out. Defaults to 10 years.",
+    riUnspentFundsFootnote: "Unspent investment funds: {0} left from age 86.",
+    riUnspentFundsNpvFootnote: "Net present day value of unspent investment fund: {0}.",
+  },
+  DK: {
+    pfBirthYear: "Fødselsår",
+    pfRetirementAge: "Pensionsalder",
+    pfPensionYield: "Gennemsnitligt afkast % på pensionsmidler",
+    pfIlliquidYield: "Gennemsnitligt efter skat-afkast % for investeringer i blok C",
+    pfInflationRate: "Forventet inflationsprocent",
+    pfPensionTaxRate: "Forventet skatteprocent på pensionsmidler",
+    pfMonthlySpend: "Forventet månedligt forbrug / udgifter efter pension - nutidsværdi",
+    pfMonthlySpendHint:
+      "Styrer årligt forbrug i pensionsindkomstgrafen. Standard: dine nuværende månedlige udgifter, indtil du sætter det.",
+    purYearlyContribution: "Ekstra pensionsbidrag : Årligt ekstra pensionsbidrag indtil pension",
+    purYearlyContributionHint: "Hvor meget forventer du at indbetale til pension fra i dag til pension",
+    purStartAge: "Det ekstra pensionsbidrag, fra hvilken alder vil du starte udbetalingen?",
+    purStartAgeHint:
+      "Din årlige opsparing udbetales som det ekstra pensionsbidrag fra denne alder. Standard: året efter pension.",
+    purPayoutYears: "Det ekstra pensionsbidrag, over hvor mange år vil du have det udbetalt?",
+    purPayoutYearsHint:
+      "Over hvor mange år vil du have det ekstra pensionsbidrag udbetalt. Standard: 10 år.",
+    riUnspentFundsFootnote: "Uinvesterede midler: {0} tilbage fra 86 års alder.",
+    riUnspentFundsNpvFootnote: "Nutidsværdien af de uinvesterede midler: {0}.",
+  },
+  SE: {
+    pfBirthYear: "Födelseår",
+    pfRetirementAge: "Pensionsålder",
+    pfPensionYield: "Genomsnittlig avkastning % på pensionsfonder",
+    pfIlliquidYield: "Genomsnittlig efter skatt-avkastning % för investeringar i block C",
+    pfInflationRate: "Förväntad inflationsprocent",
+    pfPensionTaxRate: "Förväntad skatteprocent på pensionsfonder",
+    pfMonthlySpend: "Förväntade månatliga utgifter efter pension - dagens värde",
+    pfMonthlySpendHint:
+      "Styr den årliga utgiftslinjen i pensionsinkomstdiagrammet. Standard: dina nuvarande månatliga utgifter tills du anger det.",
+    purYearlyContribution: "Ytterligare pensionsavgift : Årlig ytterligare pensionsavgift fram till pension",
+    purYearlyContributionHint: "Hur mycket förväntar du dig att betala in till pension från idag till pension",
+    purStartAge: "Den ytterligare pensionsavgiften, vid vilken ålder vill du påbörja utbetalningen?",
+    purStartAgeHint:
+      "Dina årliga sparanden betalas ut som den ytterligare pensionsavgiften från denna ålder. Standard: året efter pensionen.",
+    purPayoutYears: "Den ytterligare pensionsavgiften, under hur många år ska den betalas ut?",
+    purPayoutYearsHint:
+      "Under hur många år vill du att den ytterligare pensionsavgiften ska betalas ut. Standard: 10 år.",
+    riUnspentFundsFootnote: "Överblivna investeringsmedel: {0} kvar från 86 års ålder.",
+    riUnspentFundsNpvFootnote: "Nuvärde av överblivna investeringsmedel: {0}.",
+  },
+  NO: {
+    pfBirthYear: "Fødselsår",
+    pfRetirementAge: "Pensjonsalder",
+    pfPensionYield: "Gjennomsnittlig avkastning % på pensjonsmidler",
+    pfIlliquidYield: "Gjennomsnittlig etter skatt-avkastning % for investeringer i blokk C",
+    pfInflationRate: "Forventet inflasjonsprosent",
+    pfPensionTaxRate: "Forventet skatteprosent på pensjonsmidler",
+    pfMonthlySpend: "Forventet månedlig forbruk / utgifter etter pensjon - dagens verdi",
+    pfMonthlySpendHint:
+      "Styrer årlig forbrukslinje i pensjonsinntektsgrafen. Standard: dine nåværende månedlige utgifter inntil du angir det.",
+    purYearlyContribution: "Ekstra pensjonsinnbetaling : Årlig ekstra pensjonsinnbetaling frem til pensjon",
+    purYearlyContributionHint: "Hvor mye forventer du å betale inn til pensjon fra i dag til pensjon",
+    purStartAge: "Den ekstra pensjonsinnbetalingen, fra hvilken alder vil du starte utbetalingen?",
+    purStartAgeHint:
+      "Dine årlige innbetalinger betales ut som den ekstra pensjonsinnbetalingen fra denne alderen. Standard: året etter pensjon.",
+    purPayoutYears: "Den ekstra pensjonsinnbetalingen, over hvor mange år skal den betales ut?",
+    purPayoutYearsHint:
+      "Over hvor mange år vil du at den ekstra pensjonsinnbetalingen skal betales ut. Standard: 10 år.",
+    riUnspentFundsFootnote: "Ikke-brukte investeringsmidler: {0} igjen fra 86-års alderen.",
+    riUnspentFundsNpvFootnote: "Nåverdien av uinvesterte midler: {0}.",
+  },
+  FI: {
+    pfBirthYear: "Syntymävuosi",
+    pfRetirementAge: "Eläkeikä",
+    pfPensionYield: "Keskimääräinen tuotto % eläkerahastoista",
+    pfIlliquidYield: "Keskimääräinen verojen jälkeinen tuotto % sijoituksille blokissa C",
+    pfInflationRate: "Odotettu inflaatio %",
+    pfPensionTaxRate: "Odotettu vero % eläkerahastoista",
+    pfMonthlySpend: "Odotettu kuukausittainen kulutus / menot eläkkeelle jäämisen jälkeen - nykyarvo",
+    pfMonthlySpendHint:
+      "Ohjaa vuosittaista kulutuslinjaa eläketulografiassa. Oletus: nykyiset kuukausittaiset menot, kunnes asetat sen.",
+    purYearlyContribution: "Lisäeläkemaksu : Vuotuinen lisäeläkemaksu eläkkeelle siirtymiseen asti",
+    purYearlyContributionHint: "Kuinka paljon odotat maksavasi eläkemaksuja tänään eläkkeelle siirtymiseen asti",
+    purStartAge: "Lisäeläkemaksu, missä iässä aloitat maksun?",
+    purStartAgeHint:
+      "Vuotuiset säästösi maksetaan lisäeläkemaksuna tästä iästä alkaen. Oletus: eläkkeelle siirtymistä seuraava vuosi.",
+    purPayoutYears: "Lisäeläkemaksu, montako vuotta ne maksetaan?",
+    purPayoutYearsHint: "Montako vuotta haluat lisäeläkemaksun maksettavan. Oletus: 10 vuotta.",
+    riUnspentFundsFootnote: "Käyttämättömät sijoitusvarat: {0} jäljellä 86-vuotiaasta alkaen.",
+    riUnspentFundsNpvFootnote: "Käyttämättömien sijoitusvarojen nettonykyarvo: {0}.",
+  },
+};
+
+// Resolve a pension-form string for the live language, falling back to UK then US.
+export function pensionForm(language: CountryCode, key: PensionFormKey): string {
+  return (
+    pensionFormCopy[language]?.[key] ?? pensionFormCopy.UK[key] ?? pensionFormCopy.US[key] ?? key
+  );
+}
